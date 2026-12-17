@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kenko AI · Overnight Studio Onboarding Engine</title>
+<style>
+:root{--s9:#020617;--s8:#0f172a;--s6:#475569;--s3:#cbd5e1;--s1:#f1f5f9;--ac:#6366f1;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}body{margin:0;background:#f8fafc;color:#0f172a;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:1px solid var(--s3);background:#fff;border-radius:10px;padding:8px 12px;color:#0f172a}button:hover{border-color:var(--ac)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+button.pri{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}button[aria-pressed=true]{border-color:var(--ac);background:#eef2ff;font-weight:600}
+header{background:var(--s9);color:#fff;padding:12px 18px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+header h1{font-size:17px;margin:0}header .mx{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:#a5b4fc}header .mx b{color:#fff}
+.g{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;padding:18px;max-width:1400px;margin:0 auto}
+@media(max-width:1000px){.g{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:1001px){.g>aside{position:sticky;top:12px;align-self:start}}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:14px;margin-bottom:14px}.card h2{font-size:15px;margin:0 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.m{color:var(--s6);font-size:13px}
+.inp{padding:8px 10px;border:1px solid var(--s3);border-radius:10px;min-width:0;flex:1 1 150px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid #e2e8f0;white-space:nowrap}th{color:var(--s6)}
+.st{border:1px solid #e2e8f0;border-radius:14px;margin-bottom:10px;background:#fff;overflow:hidden}.st summary{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;font-weight:600}
+.ck{width:24px;height:24px;border-radius:50%;background:var(--s1);display:grid;place-items:center;font-size:13px;flex:none}.ck.run{background:#e0e7ff}.ck.done{background:var(--ok);color:#fff}
+.bar{height:6px;background:var(--s1);margin:0 14px}.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .45s}
+.term{background:var(--s9);color:#86efac;font:12px/1.6 ui-monospace,Menlo,monospace;padding:10px 14px;margin:10px 14px 14px;border-radius:10px;min-height:48px}.term div::before{content:"> ";color:#64748b}
+dialog{border:0;border-radius:16px;max-width:760px;width:94vw;padding:16px}dialog::backdrop{background:#0f172acc}
+.real{font-size:13px}.real li{margin-bottom:3px}
+/* phone */
+.ph{width:330px;height:680px;margin:0 auto;background:#0b0b0f;border-radius:52px;padding:11px;box-shadow:0 20px 50px #0f172a55;position:relative;max-width:100%}
+.scr{width:100%;height:100%;border-radius:42px;overflow:hidden;position:relative;background:var(--bg,#0f172a);color:var(--ink,#fff);display:flex;flex-direction:column;--card:#fff;--mut:#6b7280}
+.scr.dk{--card:#22252b;--mut:#9aa3b2}
+.isl{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:96px;height:28px;background:#000;border-radius:20px;z-index:6}
+.sb{height:46px;flex:none;display:flex;justify-content:space-between;align-items:flex-end;padding:0 26px 6px;font-size:12px;font-weight:600}
+.hi{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:110px;height:4px;border-radius:3px;background:var(--ink,#fff);opacity:.5;z-index:6}
+.hd{display:flex;align-items:center;gap:8px;padding:6px 14px 10px}.logo{width:34px;height:34px;border-radius:10px;background:var(--p);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.hd b{font-size:14px;line-height:1.15;flex:1}.pill{background:var(--p);color:var(--on);border-radius:99px;padding:3px 9px;font-size:11px;font-weight:700;white-space:nowrap}
+.bd{flex:1;overflow-y:auto;padding:4px 14px 70px}.cp{background:var(--card);border-radius:14px;padding:11px;margin-bottom:9px;font-size:13px;color:var(--ink)}.cp .mu{color:var(--mut);font-size:12px}
+.pb{background:var(--p);color:var(--on);border:0;border-radius:10px;padding:7px 11px;font-weight:700;font-size:12px}.pb[disabled]{opacity:.55}.pb.o{background:transparent;color:var(--p);border:1.5px solid var(--p)}
+.nv{position:absolute;bottom:18px;left:10px;right:10px;background:var(--card);border-radius:20px;display:flex;justify-content:space-around;padding:6px;box-shadow:0 4px 18px #0003;z-index:4}
+.nv button{border:0;background:none;font-size:10px;color:var(--mut);display:flex;flex-direction:column;align-items:center;padding:4px 6px;border-radius:12px}.nv button.on{color:var(--p);font-weight:700}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}.days button{flex:none;width:44px;padding:6px 0;border-radius:12px;border:1.5px solid var(--mut);background:transparent;color:var(--ink);font-size:11px}.days button.on{background:var(--p);color:var(--on);border-color:var(--p)}
+.sh{position:absolute;inset:0;background:#0007;z-index:7;display:flex;align-items:flex-end}.sh>div{background:var(--card);color:var(--ink);width:100%;border-radius:24px 24px 0 0;padding:16px 16px 30px}
+.chip{display:inline-block;border:1.5px solid var(--p);color:var(--p);border-radius:99px;padding:3px 9px;font-size:12px;margin:0 4px 4px 0;background:none;cursor:pointer}.chip.on{background:var(--p);color:var(--on)}
+.bub{max-width:85%;padding:8px 10px;border-radius:14px;margin-bottom:6px;font-size:13px}.bub.u{background:var(--p);color:var(--on);margin-left:auto}.bub.a{background:var(--card);color:var(--ink)}
+.core{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle,#a5b4fc,#6366f1 60%,#312e81);animation:pl 1.8s infinite}@keyframes pl{50%{transform:scale(1.18);box-shadow:0 0 40px #818cf8}}
+.idle{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#cbd5e1;text-align:center;padding:20px}
+.sk{height:54px;border-radius:12px;background:#ffffff22;margin-bottom:9px;animation:pl2 1.2s infinite}@keyframes pl2{50%{opacity:.4}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><h1>Kenko AI · Overnight Studio Onboarding Engine</h1><div class="mx" title="Hours = (records × 1.7 min + 170 min fixed setup) ÷ 60. Readiness = 100 − 0.5 per flagged payment token − 0.05 per phone needing review."><span>Manual Hours Saved: <b id="mh">-</b></span><span>Time-to-Live: <b id="ml">Overnight (Automated)</b></span><span>Day-1 Readiness: <b id="mr">-</b></span></div></header>
+<main class="g"><section>
+<div class="card"><h2>1. Choose a studio</h2><div class="row" id="pr"></div>
+<div class="row" id="cu" style="margin-top:8px;display:none"><input class="inp" id="cn" placeholder="Studio name" aria-label="Studio name"><input class="inp" id="cw" placeholder="Website URL" aria-label="Website URL"><input class="inp" id="ch" value="#0f766e" maxlength="7" aria-label="Brand hex color" style="flex:0 1 110px"></div></div>
+<div class="card"><h2>2. Legacy member export (Mindbody-style CSV)</h2><div class="row"><button id="ld">Load Sample Mindbody Export (412 Members)</button><label class="m">or upload: <input type="file" id="fl" accept=".csv,text/csv"></label></div><p class="m" id="cm" style="margin:8px 0 4px">No file loaded. Processing happens only in your browser. This page is public, so please do not load real member data.</p><div class="tw" id="pv"></div></div>
+<div class="row" style="margin-bottom:14px"><button class="pri" id="go">Run Overnight Onboarding Simulation</button><button id="rs">Reset</button><button id="rv" aria-expanded="false">What is real vs simulated?</button></div>
+<div class="card real" id="rl" hidden><b>Real in this page:</b> CSV parsing, duplicate merge, phone normalization, active-pack and payment-token checks, brand colors from your hex, the booking, credit and waitlist logic.<br><b>Simulated:</b> website crawl, timetable extraction (generated), Apple/TestFlight steps, WhatsApp, Stripe, and the AI concierge (scripted replies).<br><span class="m">Not affiliated with Mindbody, Apple, Stripe or WhatsApp. Synthetic sample data.</span></div>
+<div id="stg"></div></section>
+<aside><div class="ph"><div class="isl"></div><div class="scr" id="scr"></div><div class="hi"></div></div></aside></main>
+<dialog id="dg"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Data Audit Diff</h2><button id="dx">Close</button></div><div id="db"></div></dialog>
+<script>
+const $=i=>document.getElementById(i),sl=ms=>new Promise(r=>setTimeout(r,ms)),NOW=new Date();
+const PS={
+core:{k:'core',n:'CoreAlign Reformer Pilates',h:'#7C9A7E',bg:'#F3EDE4',ink:'#2B3A2F',dk:0,cl:['Morning Reformer Sculpt','Reformer Foundations','Core & Stretch','Barre Fusion','Prenatal Reformer','Lunchtime Express'],ins:['Meera','Aditi','Kavya','Rhea','Sana','Isha'],bring:'grip socks (available at the desk), a water bottle and a light layer'},
+pulse:{k:'pulse',n:'PulseCycle HIIT & Ride',h:'#B6FF00',bg:'#14161A',ink:'#F2F4F7',dk:1,cl:['45-Min Rhythm Ride','HIIT Burn 30','Power Ride','Strength + Sprint','Sunrise Cycle','Beats & Burn'],ins:['Arjun','Kabir','Zara','Dev','Nikhil','Tara'],bring:'a towel and water. Cycling shoes are provided, and a heart-rate strap is optional'},
+prana:{k:'prana',n:'Prana Flow Yoga Collective',h:'#C2603A',bg:'#FBF1E6',ink:'#4A2A1C',dk:0,cl:['Power Vinyasa Flow','Yin & Restore','Hatha Basics','Sunrise Surya','Pranayama & Breath','Evening Flow'],ins:['Anika','Vikram','Leela','Ravi','Nandini','Shreya'],bring:'a mat if you have one (rentals available), water and comfortable stretchy clothing'}};
+let P=PS.core,D=null,run=0,A={};
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const mix=(h,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.substr(i,2),16)*(1-t)+255*t).toString(16).padStart(2,'0')).join('');
+function custom(){let h=$('ch').value.trim();if(!/^#[0-9a-f]{6}$/i.test(h))h='#0f766e';return{k:'custom',n:$('cn').value.trim()||'Your Studio',w:$('cw').value.trim(),h,bg:mix(h,.92),ink:'#1a1a1a',dk:0,cl:['Signature Strength','Morning Flow','Rhythm Ride','Core Express','Mobility Reset','Evening Burn'],ins:['Asha','Rohit','Neha','Karan','Divya','Sameer'],bring:'water, a towel and comfortable workout clothes'}}
+function pickP(k){P=k==='custom'?custom():PS[k];A.pk=k;$('cu').style.display=k==='custom'?'flex':'none';document.querySelectorAll('#pr button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))}
+$('pr').innerHTML=[['core','CoreAlign Reformer Pilates'],['pulse','PulseCycle HIIT & Ride'],['prana','Prana Flow Yoga Collective'],['custom','Custom studio']].map(a=>`<button data-k="${a[0]}">${a[1]}</button>`).join('');
+$('pr').onclick=e=>{const b=e.target.closest('button');if(b)pickP(b.dataset.k)};['cn','cw','ch'].forEach(i=>$(i).oninput=()=>{if(A.pk==='custom')P=custom()});
+// ---------- CSV ----------
+function parseCSV(t){const rows=[];let r=[],f='',q=0;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=0}else f+=c}else if(c==='"')q=1;else if(c===','){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);f='';if(r.some(x=>x.trim()))rows.push(r);r=[]}else f+=c}r.push(f);if(r.some(x=>x.trim()))rows.push(r);
+const H=rows.shift().map(x=>x.trim().toLowerCase()),ix=re=>H.findIndex(h=>re.test(h));const K={name:ix(/name/),email:ix(/mail/),phone:ix(/phone|mobile/),pack:ix(/pack|pass|membership/),exp:ix(/expir/),card:ix(/card|token|payment/)};
+return rows.map(r=>{const o={};for(const k in K)o[k]=K[k]>=0?(r[K[k]]||'').trim():'';return o})}
+const normPh=p=>{let d=(p||'').replace(/\D/g,'');if(d.length===12&&d.startsWith('91'))d=d.slice(2);else if(d.length===11&&d[0]==='0')d=d.slice(1);return/^[6-9]\d{9}$/.test(d)?'+91 '+d.slice(0,5)+' '+d.slice(5):null};
+function clean(rows){const seen=new Map(),ch=[],U=[];let dup=0;
+rows.forEach((r,i)=>{const e=r.email.toLowerCase();const key=e||'row'+i;if(seen.has(key)){dup++;const u=seen.get(key);if(ch.filter(c=>c.t==='Duplicate').length<5)ch.push({t:'Duplicate',b:`${r.name} <${r.email}>`,a:`merged into ${u.name}`});if(!u.ph&&normPh(r.phone))u.ph=normPh(r.phone);return}const u={...r,ph:normPh(r.phone),raw:r.phone,email:e};seen.set(key,u);U.push(u)});
+let ph=0,bad=0,act=0,flag=0;U.forEach(u=>{if(u.ph){ph++;if(u.ph!==u.raw&&ch.filter(c=>c.t==='Phone').length<6)ch.push({t:'Phone',b:u.raw,a:u.ph})}else bad++;
+if(u.pack&&(!u.exp||new Date(u.exp)>=NOW))act++;if(/^mb_/i.test(u.card)){flag++;ch.push({t:'Payment token',b:u.card.slice(0,14)+'…',a:'flagged for Day-1 re-collection'})}});
+return{n:rows.length,uniq:U.length,dup,ph,bad,act,flag,ch,U}}
+function sample(){let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647;const F=['Ananya','Rohan','Meera','Kabir','Isha','Arjun','Priya','Vikram','Neha','Dev','Sana','Rahul','Tara','Nikhil','Divya'],L=['Rao','Shah','Iyer','Nair','Mehta','Reddy','Kapoor','Gupta','Singh','Menon'];
+const fm=[d=>d,d=>'+91 '+d.slice(0,5)+' '+d.slice(5),d=>'0'+d.slice(0,5)+'-'+d.slice(5),d=>'(+91) '+d.slice(0,5)+' '+d.slice(5),d=>d.slice(0,5)+' '+d.slice(5),d=>'91-'+d],bad=new Set([17,45,88,120,150,199,250,301,377]),mb=new Set([5,160,333]);
+const out=['Name,Email,Phone,Pack,Expiry,Card'];const U=[];
+for(let i=0;i<398;i++){const n=F[i%15]+' '+L[(i*7)%10],em=(F[i%15]+'.'+L[(i*7)%10]+i).toLowerCase()+'@example.com',d='9'+String(Math.floor(R()*1e9)).padStart(9,'0');
+let ph=bad.has(i)?['N/A','12345','',' 98'][i%4]:fm[i%6](d);const act=(i*7)%398<142,ex=new Date(NOW.getTime()+(act?1:-1)*(20+i%150)*864e5).toISOString().slice(0,10);
+const pk=['10-Class Pack','Unlimited Monthly','5-Class Pack'][i%3];const card=mb.has(i)?'mb_vault_'+(1000+i):(i%9?'tok_'+(5000+i):'');
+const nm=i%11?n:n.toUpperCase(),em2=i%13?em:' '+em.toUpperCase()+' ';U.push([n,em,d]);out.push([nm,em2,ph,pk,ex,card].join(','))}
+for(let j=0;j<14;j++){const u=U[j*27+3];out.push([u[0].toLowerCase(),u[1].toUpperCase(),'+91 '+u[2].slice(0,5)+' '+u[2].slice(5),'','',''].join(','))}
+return out.join('\n')}
+function load(t,nm){try{const rows=parseCSV(t);if(!rows.length)throw 0;D={rows,st:clean(rows),nm};$('cm').textContent=`${nm}: ${rows.length} rows loaded. Preview of messy raw rows:`;
+const idx=rows.length>398?[0,1,2,3,rows.length-1]:[0,1,2,3,4].filter(i=>i<rows.length);$('pv').innerHTML='<table><tr><th>Name</th><th>Email</th><th>Phone</th><th>Pack</th><th>Expiry</th><th>Card</th></tr>'+idx.map(i=>{const r=rows[i];return`<tr><td>${esc(r.name)}</td><td>${esc(r.email)}</td><td>${esc(r.phone)}</td><td>${esc(r.pack)}</td><td>${esc(r.exp)}</td><td>${esc(r.card)}</td></tr>`}).join('')+'</table>'}catch(e){$('cm').textContent='Could not read that file. Use a CSV with a header row (Name, Email, Phone, Pack, Expiry, Card).';D=null}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('ld').onclick=()=>load(sample(),'Sample Mindbody export');
+$('fl').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>load(String(r.result),f.name);r.readAsText(f)};
+// ---------- pipeline ----------
+const TT=['AI Brand & Storefront Crawler','Schedule & Instructor Mapper','Smart Legacy Data Migrator (Mindbody to Kenko)','White-Label App & TestFlight Packager'];
+function logs(i){const s=D&&D.st;return[
+['Scraping studio website'+(P.w?' ('+P.w+')':'')+' (simulated)...','Extracting brand palette & typography...','Generating hero assets...','Brand kit applied: '+P.h],
+['Parsing weekly timetable...','Extracting 18 classes & 6 instructors...','Syncing room capacities...','Schedule published to the app'],
+s?[`Cleaning ${s.n} member records...`,`Merged ${s.dup} duplicate emails...`,`Normalized ${s.ph} phone numbers (${s.bad} need review)...`,`Mapped ${s.act} active class packs...`,`Flagged ${s.flag} payment tokens for Day-1 review (not portable between processors).`]:[],
+['Generating App Store screenshots...','Validating Apple Developer bundle ID (simulated)...','Provisioning AI Receptionist & automated SMS workflows...','Status: READY FOR DAY-1 LAUNCH (web app live; TestFlight build submitted, Apple review pending)']][i]}
+function drawStg(){$('stg').innerHTML=TT.map((t,i)=>`<details class="st" id="s${i}"${i===0?' open':''}><summary><span class="ck" id="k${i}">${i+1}</span>${t}${i===2?'<button id="df" style="margin-left:auto;display:none">View Data Audit Diff</button>':''}</summary><div class="bar"><i id="b${i}"></i></div><div class="term" id="t${i}"></div></details>`).join('');
+const d=$('df');if(d)d.onclick=ev=>{ev.preventDefault();ev.stopPropagation();diff()}}
+function diff(){const s=D.st;$('db').innerHTML=`<p class="m">${s.n} records in, ${s.uniq} unique members out. ${s.dup} duplicates merged, ${s.ph} phones normalized, ${s.bad} phones need review, ${s.act} active packs, ${s.flag} payment tokens flagged.</p><div class="tw"><table><tr><th>Change</th><th>Before</th><th>After</th></tr>${s.ch.map(c=>`<tr><td>${c.t}</td><td>${esc(c.b)}</td><td>${esc(c.a)}</td></tr>`).join('')}</table></div><p><button id="dl">Download cleaned CSV</button></p>`;
+$('dl').onclick=()=>{const q=v=>'"'+String(v||'').replace(/"/g,'""')+'"',t=['Name,Email,Phone,Pack,Expiry'].concat(s.U.map(u=>[u.name,u.email,u.ph||'',u.pack,u.exp].map(q).join(','))).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='kenko-cleaned-members.csv';a.click()};$('dg').showModal()}
+function metrics(){const s=D.st;$('mh').textContent=((s.n*1.7+170)/60).toFixed(1)+' hrs';$('mr').textContent=Math.max(70,Math.round(100-.5*s.flag-.05*s.bad))+'%'}
+async function go(){if(!D)$('ld').click();const id=++run;if(A.pk==='custom')P=custom();initApp();drawStg();$('mh').textContent='-';$('mr').textContent='-';
+for(let i=0;i<4;i++){if(id!==run)return;const L=logs(i),st=$('s'+i);st.open=true;$('k'+i).className='ck run';$('k'+i).textContent='…';
+for(let j=0;j<L.length;j++){await sl(430);if(id!==run)return;const d=document.createElement('div');d.textContent=L[j];$('t'+i).appendChild(d);$('b'+i).style.width=((j+1)/L.length*100)+'%'}
+$('k'+i).className='ck done';$('k'+i).textContent='✓';if(i===2){metrics();$('df').style.display=''}A.stage=i+1;if(A.stage===2)buildC();R();await sl(150)}
+if(id===run)$('mh').scrollIntoView&&0}
+$('go').onclick=go;$('rs').onclick=()=>{run++;initApp();drawStg();$('mh').textContent='-';$('mr').textContent='-';R()};
+$('rv').onclick=()=>{const h=$('rl').hidden=!$('rl').hidden;$('rv').setAttribute('aria-expanded',!h)};$('dx').onclick=()=>$('dg').close();
+// ---------- phone app ----------
+function initApp(){A={pk:A.pk||'core',stage:0,tab:'sched',day:0,credits:8,bk:[],wl:[],chat:[],sheet:null,spot:null,pr:0,C:[]}}
+function buildC(){const dm=[0,0,0,1,1,1,2,2,3,3,4,4,4,5,5,6,6,6],tm=['06:30','09:00','12:15','17:30','19:00','07:30'];A.C=dm.map((d,i)=>({id:i,d,t:tm[(i*5+d)%6],n:P.cl[i%6],ins:P.ins[(i*5)%6],cap:8+i%5*2,left:i===4?0:[3,5,2,6,4,1][i%6]}));A.C.sort((a,b)=>a.d-b.d||a.t.localeCompare(b.t))}
+const dayLbl=k=>{const d=new Date(NOW);d.setDate(d.getDate()+k);return d},fmt=d=>d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+const cls=id=>A.C.find(c=>c.id===id),clash=c=>A.bk.some(b=>{const o=cls(b.id);return o.d===c.d&&o.t===c.t});
+function R(){const s=$('scr');s.className='scr'+(P.dk?' dk':'');
+if(A.stage===0){s.style='';s.innerHTML='<div class="sb"><span>9:41</span><span>5G ▮▮▮</span></div><div class="idle"><div class="core"></div><b style="color:#fff">Awaiting Overnight Build...</b><span style="font-size:13px">Pick a studio, load a member file, then run the simulation.</span></div>';return}
+const on=lum(P.h)>.55?'#111':'#fff';s.style.cssText=`--p:${P.h};--on:${on};--bg:${P.bg};--ink:${P.ink}`;
+const ini=P.n.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+let h=`<div class="sb"><span>9:41</span><span>5G ▮▮▮</span></div><div class="hd"><div class="logo">${ini}</div><b>${esc(P.n)}</b>${A.stage>=3?`<span class="pill" id="cr">Hi, Ananya • ${A.credits} Credits</span>`:''}</div><div class="bd" id="bd">`;
+if(A.stage<2)h+=`<div class="cp"><b>Welcome to ${esc(P.n)}</b><div class="mu">Brand kit applied</div><div style="display:flex;gap:6px;margin-top:8px"><i style="width:30px;height:30px;border-radius:8px;background:${P.h}"></i><i style="width:30px;height:30px;border-radius:8px;background:${P.bg};border:1px solid #8884"></i><i style="width:30px;height:30px;border-radius:8px;background:${P.ink}"></i></div></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>`;
+else{const t=A.stage>=4?A.tab:'sched';h+=t==='home'?home():t==='sched'?sched():t==='bk'?bks():chat()}
+h+='</div>';if(A.stage>=4)h+=`<nav class="nv" aria-label="App">${[['home','🏠','Home'],['sched','📅','Schedule'],['bk','🎟️','My Bookings'],['ai','✨','AI Concierge']].map(a=>`<button data-a="tab" data-v="${a[0]}" class="${A.tab===a[0]?'on':''}"><span style="font-size:16px">${a[1]}</span>${a[2]}</button>`).join('')}</nav>`;
+if(A.pr)h+=`<div class="cp" style="position:absolute;left:14px;right:14px;bottom:84px;z-index:5;box-shadow:0 4px 18px #0004">${A.pr===1?`<b>Class booked!</b> Want to bring a friend for free? <a href="#" data-a="gp" style="color:var(--p);font-weight:700">Tap to send a 1-time Guest Pass via WhatsApp.</a>`:'<b>Guest Pass sent ✓</b><div class="mu">Shared via WhatsApp (simulated). Your friend gets 1 free class.</div>'} <button data-a="x" class="chip" style="float:right">Close</button></div>`;
+if(A.sheet!=null)h+=sheetH();s.innerHTML=h+'<div class="hi" style="display:none"></div>';
+const f=s.querySelector('[data-a=ok],[data-a=top]');if(f)f.focus();const ch=$('cb');if(ch)ch.scrollTop=ch.scrollHeight}
+function home(){const n=A.bk.map(b=>({...b,c:cls(b.id)})).sort((a,b)=>a.c.d-b.c.d||a.c.t.localeCompare(b.c.t))[0];return`<div class="cp"><b>Good morning, Ananya</b><div class="mu">${A.credits} credits • Unlimited-style perks at ${esc(P.n)}</div></div><div class="cp"><b>Next class</b><div class="mu">${n?`${fmt(dayLbl(n.c.d))} · ${n.c.t} · ${esc(n.c.n)} with ${n.c.ins} (spot ${n.spot})`:'Nothing booked yet. Pick a class from Schedule.'}</div><button class="pb" style="margin-top:8px" data-a="tab" data-v="sched">${n?'Book another':'Browse schedule'}</button></div><div class="cp"><b>Ask your studio concierge</b><div class="mu">Credits, freezes, first-class tips</div><button class="pb o" style="margin-top:8px" data-a="tab" data-v="ai">Open AI Concierge</button></div>`}
+function sched(){const L=A.C.filter(c=>c.d===A.day);return`<div class="days" role="tablist">${[0,1,2,3,4,5,6].map(k=>{const d=dayLbl(k);return`<button data-a="day" data-v="${k}" class="${A.day===k?'on':''}" aria-label="${fmt(d)}">${d.toLocaleDateString('en-IN',{weekday:'short'})}<br><b>${d.getDate()}</b></button>`}).join('')}</div>`+(L.length?L.map(c=>{const bk=A.bk.some(b=>b.id===c.id),wl=A.wl.includes(c.id);const b=bk?'<button class="pb" disabled>Booked ✓</button>':c.left===0?`<button class="pb o" data-a="wl" data-v="${c.id}">${wl?'On waitlist ✓':'Join waitlist'}</button>`:clash(c)?'<button class="pb" disabled>Time clash</button>':`<button class="pb" data-a="book" data-v="${c.id}">Book Class</button>`;
+return`<div class="cp"><div style="display:flex;justify-content:space-between;gap:6px"><div><b>${esc(c.n)}</b><div class="mu">${c.t} · ${esc(c.ins)}</div><div class="mu">${c.left===0?'Full':c.left+' spot'+(c.left>1?'s':'')+' left'}</div></div><div>${b}</div></div></div>`}).join(''):'<div class="cp mu">No classes this day.</div>')}
+function bks(){return A.bk.length?A.bk.map(b=>{const c=cls(b.id);return`<div class="cp"><b>${esc(c.n)}</b><div class="mu">${fmt(dayLbl(c.d))} · ${c.t} · ${esc(c.ins)} · spot ${b.spot}</div><button class="pb o" style="margin-top:6px" data-a="cx" data-v="${c.id}">Cancel (refund 1 credit)</button></div>`}).join(''):'<div class="cp mu">No bookings yet.</div>'}
+const Q=['What should I bring to my first class?','Freeze my membership for 2 weeks','How do I cancel a class?'];
+function reply(q){const t=q.toLowerCase();if(/bring|first/.test(t))return`Welcome to ${P.n}! For your first class, bring ${P.bring}. Arrive 10 minutes early so we can set you up.`;
+if(/freeze|pause/.test(t))return`Done. I've requested a 2-week freeze starting next Monday, with no fee. Your ${A.credits} credits stay safe, and you'll get an SMS confirmation (simulated).`;
+if(/cancel|refund/.test(t))return'You can cancel from My Bookings. Cancel at least 2 hours before class and the credit comes straight back.';
+return`I can help with bookings, credits, freezes and class tips at ${P.n}. Want me to connect you to the front desk?`}
+function chat(){return`<div id="cb" style="max-height:330px;overflow-y:auto"><div class="bub a">Hi Ananya, I'm the ${esc(P.n)} concierge. How can I help?</div>${A.chat.map(m=>`<div class="bub ${m[0]}">${esc(m[1])}</div>`).join('')}</div><div style="margin-top:8px">${Q.map(q=>`<button class="chip" data-a="q" data-v="${esc(q)}">${esc(q)}</button>`).join('')}</div><div style="display:flex;gap:6px;margin-top:8px"><input id="ci" class="inp" style="color:#111" placeholder="Type a question" aria-label="Ask the concierge"><button class="pb" data-a="send">Send</button></div>`}
+function sheetH(){const c=cls(A.sheet),free=Array.from({length:Math.min(c.left,8)},(_,i)=>i+1+(c.cap-c.left));return`<div class="sh" role="dialog" aria-modal="true" aria-label="Confirm booking"><div><b>${esc(c.n)}</b><div class="mu">${fmt(dayLbl(c.d))} · ${c.t} · ${esc(c.ins)}</div><div style="margin:10px 0 4px" class="mu">Choose your spot</div>${free.map(n=>`<button class="chip ${A.spot===n?'on':''}" data-a="spot" data-v="${n}">${n}</button>`).join('')}<div class="cp" style="margin-top:6px;background:transparent;border:1px solid var(--mut)"><b>Cost: 1 Credit</b><div class="mu">Balance ${A.credits} → ${Math.max(0,A.credits-1)}</div></div>${A.credits<1?'<button class="pb" data-a="top" style="width:100%">Buy 10 credits (simulated)</button>':'<button class="pb" data-a="ok" style="width:100%;padding:11px">Confirm booking</button>'}<button class="pb o" data-a="no" style="width:100%;margin-top:6px">Cancel</button></div></div>`}
+$('scr').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;e.preventDefault();const a=b.dataset.a,v=b.dataset.v;
+if(a==='tab')A.tab=v;else if(a==='day')A.day=+v;else if(a==='book'){A.sheet=+v;const c=cls(+v);A.spot=1+(c.cap-c.left)}else if(a==='spot')A.spot=+v;else if(a==='no')A.sheet=null;else if(a==='top')A.credits+=10;
+else if(a==='ok'){const c=cls(A.sheet);if(A.credits<1||c.left<1||clash(c)||A.bk.some(x=>x.id===c.id))return;A.credits--;c.left--;A.bk.push({id:c.id,spot:A.spot});A.sheet=null;A.pr=1}
+else if(a==='gp')A.pr=2;else if(a==='x')A.pr=0;else if(a==='wl'){const i=A.wl.indexOf(+v);i<0?A.wl.push(+v):A.wl.splice(i,1)}
+else if(a==='cx'){const i=A.bk.findIndex(x=>x.id===+v);if(i>=0){A.bk.splice(i,1);cls(+v).left++;A.credits++}}
+else if(a==='q'||a==='send'){const q=a==='q'?v:($('ci').value.trim());if(!q)return;A.chat.push(['u',q],['a',reply(q)])}
+R();if(a==='send'||a==='q'){const i=$('ci');i&&i.focus()}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&A.sheet!=null){A.sheet=null;R()}if(e.key==='Enter'&&e.target.id==='ci')$('scr').querySelector('[data-a=send]').click()});
+initApp();pickP('core');drawStg();R();
+</script></body></html>
